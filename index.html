@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rádio GTAVOX — Música NCS 24h no clima de GTA 6</title>
+<meta name="description" content="A rádio da GTAVOX: música eletrônica sem copyright (NCS) tocando sem parar, no clima de GTA 6 e Vice City. Grátis, sem cadastro.">
+<style>
+  :root{
+    --rosa:#FF2EA6; --roxo:#7B2FF7; --ciano:#22E6FF;
+    --bg:#0B0710; --painel:#17101F; --painel2:#1F1428;
+    --texto:#F5F0FA; --muted:#B9A8CC; --borda:#2C1E3A;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--texto);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    min-height:100vh;
+    background-image:radial-gradient(900px 500px at 15% -10%, rgba(123,47,247,.35), transparent 60%),
+                     radial-gradient(900px 500px at 90% 0%, rgba(255,46,166,.28), transparent 60%),
+                     radial-gradient(700px 500px at 50% 110%, rgba(34,230,255,.12), transparent 60%);
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:28px 16px 48px}
+  header{text-align:center;margin-bottom:22px}
+  .selo{
+    display:inline-block;font-size:12px;letter-spacing:.35em;font-weight:800;
+    color:var(--ciano);border:1px solid var(--ciano);border-radius:999px;
+    padding:6px 14px;margin-bottom:14px;text-transform:uppercase;
+  }
+  h1{
+    font-size:clamp(38px,7vw,64px);line-height:.95;font-weight:900;letter-spacing:-.02em;
+    background:linear-gradient(90deg,var(--rosa),#FF7A3D 45%,var(--ciano));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  h1 span{display:block;font-size:.55em;letter-spacing:.14em}
+  .sub{color:var(--muted);margin-top:10px;font-size:15px}
+  .sub b{color:var(--texto)}
+  .live{
+    display:inline-flex;align-items:center;gap:8px;margin-top:14px;
+    background:#2A0E1E;border:1px solid #5B1B3A;color:#FF9ECF;
+    font-weight:700;font-size:13px;padding:6px 14px;border-radius:999px;
+  }
+  .live i{width:9px;height:9px;border-radius:50%;background:#FF2EA6;animation:pulsa 1.4s infinite}
+  @keyframes pulsa{0%,100%{opacity:1}50%{opacity:.25}}
+  .player{
+    background:linear-gradient(180deg,var(--painel),var(--painel2));
+    border:1px solid var(--borda);border-radius:20px;padding:22px;
+    box-shadow:0 20px 60px rgba(0,0,0,.5);margin-top:20px;
+  }
+  .capa{
+    width:100%;max-height:340px;object-fit:cover;object-position:center 30%;
+    border-radius:14px;border:1px solid var(--borda);display:block;
+  }
+  .agora{margin:18px 2px 6px}
+  .agora .rotulo{font-size:12px;letter-spacing:.3em;color:var(--ciano);font-weight:800}
+  .agora h2{font-size:26px;margin-top:4px}
+  .agora p{color:var(--muted);font-size:15px;margin-top:2px}
+  .barra{
+    width:100%;height:10px;border-radius:999px;background:#2A1B38;
+    margin:16px 0 6px;cursor:pointer;position:relative;overflow:hidden;
+  }
+  .barra .preenchido{
+    height:100%;width:0%;border-radius:999px;
+    background:linear-gradient(90deg,var(--rosa),var(--roxo),var(--ciano));
+  }
+  .tempos{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}
+  .controles{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:18px}
+  button{
+    font-family:inherit;cursor:pointer;border:none;color:var(--texto);
+    background:#241631;border:1px solid var(--borda);border-radius:50%;
+    width:52px;height:52px;font-size:20px;display:flex;align-items:center;justify-content:center;
+    transition:transform .12s, background .12s;
+  }
+  button:hover{background:#33204A;transform:scale(1.06)}
+  button.play{
+    width:76px;height:76px;font-size:30px;
+    background:linear-gradient(135deg,var(--rosa),var(--roxo));border:none;
+    box-shadow:0 8px 26px rgba(255,46,166,.45);
+  }
+  button.ativo{background:var(--rosa);border-color:var(--rosa);color:#fff}
+  .volume{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px;color:var(--muted);font-size:14px}
+  .volume input[type=range]{width:180px;accent-color:var(--rosa)}
+  .extras{display:flex;justify-content:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+  .extras button{width:auto;height:auto;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700}
+  .lista{margin-top:22px}
+  .lista h3{font-size:15px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;margin-bottom:8px}
+  .faixa{
+    display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+    background:transparent;border:1px solid transparent;border-radius:12px;
+    padding:11px 12px;color:var(--texto);font-size:15px;
+  }
+  .faixa:hover{background:#221530}
+  .faixa.tocando{background:#2A1636;border-color:var(--rosa)}
+  .faixa .num{width:26px;text-align:center;color:var(--muted);font-weight:800;flex:none}
+  .faixa.tocando .num{color:var(--rosa)}
+  .faixa .info{flex:1;min-width:0}
+  .faixa .info b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .faixa .info span{color:var(--muted);font-size:13px}
+  .faixa .dur{color:var(--muted);font-size:13px;flex:none}
+  .historico{margin-top:22px}
+  .historico h3{font-size:15px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;margin-bottom:8px}
+  .historico ul{list-style:none}
+  .historico li{color:var(--muted);font-size:14px;padding:5px 2px;border-bottom:1px dashed #2A1B38}
+  .historico li b{color:var(--texto)}
+  .historico .vazio{color:var(--muted);font-size:14px}
+  footer{margin-top:30px;text-align:center;color:var(--muted);font-size:13px;line-height:1.7}
+  footer a{color:var(--ciano)}
+  .cta{
+    display:block;text-align:center;margin-top:22px;text-decoration:none;
+    background:linear-gradient(90deg,var(--rosa),var(--roxo));color:#fff;font-weight:800;
+    padding:14px;border-radius:14px;font-size:16px;
+  }
+  @media (max-width:520px){ .player{padding:16px} .agora h2{font-size:22px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="selo">GTAVOX &bull; Vice City &bull; Leonida</div>
+    <h1>RÁDIO <span>GTAVOX</span></h1>
+    <p class="sub">Música eletrônica sem copyright <b>(NCS)</b> tocando sem parar, no clima de <b>GTA 6</b>.<br>Grátis, sem cadastro, sem aplicativo.</p>
+    <div class="live"><i></i> NO AR &bull; TOCANDO AGORA</div>
+  </header>
+
+  <section class="player">
+    <img class="capa" src="img/capa.jpg" alt="Jason e Lucia — arte oficial de GTA 6">
+    <div class="agora">
+      <div class="rotulo">AGORA TOCANDO</div>
+      <h2 id="titulo">Aperte o play</h2>
+      <p id="artista">9 faixas NCS na programação</p>
+    </div>
+
+    <div class="barra" id="barra"><div class="preenchido" id="preenchido"></div></div>
+    <div class="tempos"><span id="tempoAtual">0:00</span><span id="tempoTotal">0:00</span></div>
+
+    <div class="controles">
+      <button id="btnAnterior" title="Faixa anterior" aria-label="Faixa anterior">&#9198;</button>
+      <button id="btnPlay" class="play" title="Tocar / Pausar" aria-label="Tocar ou pausar">&#9654;</button>
+      <button id="btnProxima" title="Próxima faixa" aria-label="Próxima faixa">&#9197;</button>
+    </div>
+
+    <div class="volume">
+      <span>&#128266;</span>
+      <input type="range" id="volume" min="0" max="100" value="80" aria-label="Volume">
+      <span id="volumeValor">80%</span>
+    </div>
+
+    <div class="extras">
+      <button id="btnShuffle" title="Ordem aleatória">&#128256; Aleatório</button>
+      <button id="btnRepeat" class="ativo" title="Repetir a programação">&#128257; Repetir tudo</button>
+    </div>
+
+    <div class="lista">
+      <h3>Programação &bull; 9 faixas</h3>
+      <div id="listaFaixas"></div>
+    </div>
+
+    <div class="historico">
+      <h3>Tocadas recentemente</h3>
+      <ul id="historico"></ul>
+      <p class="vazio" id="historicoVazio">Nada tocado ainda — aperte o play.</p>
+    </div>
+  </section>
+
+  <a class="cta" href="https://www.facebook.com/gtavoxoficial" target="_blank" rel="noopener">Segue a GTAVOX no Facebook &#10140;</a>
+
+  <footer>
+    Music provided by NoCopyrightSounds.<br>
+    "Cloud 9" by Narvent, Axstin &bull; "Cradles" by Sub Urban &bull; "Fearless pt. II" by Lost Sky (feat. Chris Linton) &bull; "Fight In Me" by Egzod, Lost Sky, Alaina Cross &bull; "Heroes Tonight" by Janji (feat. Johnning) &bull; "Invincible" by DEAF KEV &bull; "My Heart" by Different Heaven &amp; EH!DE &bull; "On &amp; On" by Cartoon, Jéja (feat. Daniel Levi) &bull; "Sky High" by Elektronomia.<br>
+    Rádio GTAVOX &bull; GTA 6 &eacute; marca da Rockstar Games &bull; Arte oficial Rockstar Games.
+  </footer>
+</div>
+
+<audio id="audio" preload="metadata"></audio>
+
+<script>
+const FAIXAS = [
+  { titulo: "Cloud 9",        artista: "Narvent, Axstin",                 arquivo: "musicas/cloud9.mp3",      duracao: "2:00" },
+  { titulo: "Cradles",        artista: "Sub Urban",                       arquivo: "musicas/cradles.mp3",     duracao: "3:29" },
+  { titulo: "Fearless pt. II",artista: "Lost Sky (feat. Chris Linton)",  arquivo: "musicas/fearless2.mp3",  duracao: "3:14" },
+  { titulo: "Fight In Me",    artista: "Egzod, Lost Sky, Alaina Cross", arquivo: "musicas/fightinme.mp3",  duracao: "3:13" },
+  { titulo: "Heroes Tonight", artista: "Janji (feat. Johnning)",         arquivo: "musicas/heroes.mp3",     duracao: "3:28" },
+  { titulo: "Invincible",     artista: "DEAF KEV",                        arquivo: "musicas/invincible.mp3", duracao: "4:33" },
+  { titulo: "My Heart",       artista: "Different Heaven & EH!DE",      arquivo: "musicas/myheart.mp3",    duracao: "4:27" },
+  { titulo: "On & On",        artista: "Cartoon, Jéja (feat. Daniel Levi)", arquivo: "musicas/onandon.mp3", duracao: "3:28" },
+  { titulo: "Sky High",       artista: "Elektronomia",                    arquivo: "musicas/skyhigh.mp3",    duracao: "3:58" }
+];
+
+const audio = document.getElementById("audio");
+const btnPlay = document.getElementById("btnPlay");
+const elTitulo = document.getElementById("titulo");
+const elArtista = document.getElementById("artista");
+const elPreenchido = document.getElementById("preenchido");
+const elBarra = document.getElementById("barra");
+const elTempoAtual = document.getElementById("tempoAtual");
+const elTempoTotal = document.getElementById("tempoTotal");
+const elLista = document.getElementById("listaFaixas");
+const elHistorico = document.getElementById("historico");
+const elHistoricoVazio = document.getElementById("historicoVazio");
+const btnShuffle = document.getElementById("btnShuffle");
+const btnRepeat = document.getElementById("btnRepeat");
+
+let indice = 0;
+let shuffle = false;
+let repetir = true;
+let historico = [];
+let tocando = false;
+
+function fmt(seg){
+  if(!isFinite(seg)) return "0:00";
+  seg = Math.floor(seg);
+  return Math.floor(seg/60) + ":" + String(seg%60).padStart(2,"0");
+}
+
+function montarLista(){
+  elLista.innerHTML = "";
+  FAIXAS.forEach((f, i) => {
+    const b = document.createElement("button");
+    b.className = "faixa" + (i === indice ? " tocando" : "");
+    b.innerHTML = '<span class="num">' + (i+1) + '</span>' +
+      '<span class="info"><b>' + f.titulo + '</b><span>' + f.artista + '</span></span>' +
+      '<span class="dur">' + f.duracao + '</span>';
+    b.addEventListener("click", () => { tocar(i, true); });
+    elLista.appendChild(b);
+  });
+}
+
+function atualizarAgora(){
+  const f = FAIXAS[indice];
+  elTitulo.textContent = f.titulo;
+  elArtista.textContent = f.artista;
+  document.title = "▶ " + f.titulo + " — " + f.artista + " | Rádio GTAVOX";
+  montarLista();
+}
+
+function registrarHistorico(f){
+  historico.unshift(f.titulo + " — " + f.artista);
+  if(historico.length > 8) historico.pop();
+  elHistoricoVazio.style.display = "none";
+  elHistorico.innerHTML = "";
+  historico.forEach(h => {
+    const li = document.createElement("li");
+    const partes = h.split(" — ");
+    li.innerHTML = "<b>" + partes[0] + "</b> — " + partes.slice(1).join(" — ");
+    elHistorico.appendChild(li);
+  });
+}
+
+function tocar(i, autoplay){
+  indice = i;
+  const f = FAIXAS[indice];
+  audio.src = f.arquivo;
+  atualizarAgora();
+  registrarHistorico(f);
+  if(autoplay){
+    audio.play().catch(()=>{});
+  }
+}
+
+function proxima(){
+  let prox;
+  if(shuffle){
+    do { prox = Math.floor(Math.random() * FAIXAS.length); }
+    while (FAIXAS.length > 1 && prox === indice);
+  } else {
+    prox = (indice + 1) % FAIXAS.length;
+  }
+  tocar(prox, true);
+}
+
+function anterior(){
+  if(audio.currentTime > 3){ audio.currentTime = 0; return; }
+  const ant = (indice - 1 + FAIXAS.length) % FAIXAS.length;
+  tocar(ant, true);
+}
+
+btnPlay.addEventListener("click", () => {
+  if(audio.paused){
+    if(!audio.src){ tocar(indice, true); }
+    else { audio.play().catch(()=>{}); }
+  } else {
+    audio.pause();
+  }
+});
+
+document.getElementById("btnProxima").addEventListener("click", proxima);
+document.getElementById("btnAnterior").addEventListener("click", anterior);
+
+audio.addEventListener("play", () => { tocando = true; btnPlay.innerHTML = "&#10074;&#10074;"; });
+audio.addEventListener("pause", () => { tocando = false; btnPlay.innerHTML = "&#9654;"; });
+audio.addEventListener("ended", () => { if(repetir || indice < FAIXAS.length - 1){ proxima(); } });
+audio.addEventListener("timeupdate", () => {
+  if(audio.duration){
+    elPreenchido.style.width = (audio.currentTime / audio.duration * 100) + "%";
+    elTempoAtual.textContent = fmt(audio.currentTime);
+    elTempoTotal.textContent = fmt(audio.duration);
+  }
+});
+audio.addEventListener("loadedmetadata", () => { elTempoTotal.textContent = fmt(audio.duration); });
+
+elBarra.addEventListener("click", (e) => {
+  const r = elBarra.getBoundingClientRect();
+  const pos = (e.clientX - r.left) / r.width;
+  if(audio.duration){ audio.currentTime = pos * audio.duration; }
+});
+
+const vol = document.getElementById("volume");
+const volValor = document.getElementById("volumeValor");
+audio.volume = 0.8;
+vol.addEventListener("input", () => {
+  audio.volume = vol.value / 100;
+  volValor.textContent = vol.value + "%";
+});
+
+btnShuffle.addEventListener("click", () => {
+  shuffle = !shuffle;
+  btnShuffle.classList.toggle("ativo", shuffle);
+});
+btnRepeat.addEventListener("click", () => {
+  repetir = !repetir;
+  btnRepeat.classList.toggle("ativo", repetir);
+});
+
+// Carrega a primeira faixa sem tocar (o play fica por conta do ouvinte)
+audio.src = FAIXAS[0].arquivo;
+atualizarAgora();
+</script>
+</body>
+</html>
