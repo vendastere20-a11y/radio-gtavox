@@ -127,7 +127,7 @@
     <div class="agora">
       <div class="rotulo">AGORA TOCANDO</div>
       <h2 id="titulo">Aperte o play</h2>
-      <p id="artista">9 faixas NCS na programação</p>
+      <p id="artista">21 faixas NCS na programação</p>
     </div>
 
     <div class="barra" id="barra"><div class="preenchido" id="preenchido"></div></div>
@@ -151,7 +151,7 @@
     </div>
 
     <div class="lista">
-      <h3>Programação &bull; 9 faixas</h3>
+      <h3>Programação &bull; 21 faixas</h3>
       <div id="listaFaixas"></div>
     </div>
 
@@ -166,7 +166,7 @@
 
   <footer>
     Music provided by NoCopyrightSounds.<br>
-    "Cloud 9" by Narvent, Axstin &bull; "Cradles" by Sub Urban &bull; "Fearless pt. II" by Lost Sky (feat. Chris Linton) &bull; "Fight In Me" by Egzod, Lost Sky, Alaina Cross &bull; "Heroes Tonight" by Janji (feat. Johnning) &bull; "Invincible" by DEAF KEV &bull; "My Heart" by Different Heaven &amp; EH!DE &bull; "On &amp; On" by Cartoon, Jéja (feat. Daniel Levi) &bull; "Sky High" by Elektronomia.<br>
+    "Cloud 9" by Narvent, Axstin &bull; "Cradles" by Sub Urban &bull; "Fearless pt. II" by Lost Sky (feat. Chris Linton) &bull; "Fight In Me" by Egzod, Lost Sky, Alaina Cross &bull; "Heroes Tonight" by Janji (feat. Johnning) &bull; "Invincible" by DEAF KEV &bull; "My Heart" by Different Heaven &amp; EH!DE &bull; "On &amp; On" by Cartoon, Jéja (feat. Daniel Levi) &bull; "Sky High" by Elektronomia &bull; "Mortals" by Warriyo (feat. Laura Brehm) &bull; "can't help myself" by TWISTED, hxrtly &bull; "FEEL THE RUSH" by tonytonychopper999 &bull; "let it go" by SELECTA &bull; "Make Me Move (Alximo Remix)" by Culture Code, Karra &bull; "UNDERGROUND" by Julian &bull; "Heaven's Gate" by Whos Fault &bull; "Firefly" by Jim Yosef &bull; "Let's Go!" by Lensko &bull; "Blank" by Disfigure &bull; "Limitless" by Elektronomia &bull; "Nekozilla" by Different Heaven.<br>
     Rádio GTAVOX &bull; GTA 6 &eacute; marca da Rockstar Games &bull; Arte oficial Rockstar Games.
   </footer>
 </div>
@@ -183,7 +183,19 @@ const FAIXAS = [
   { titulo: "Invincible",     artista: "DEAF KEV",                        arquivo: "musicas/invincible.mp3", duracao: "4:33" },
   { titulo: "My Heart",       artista: "Different Heaven & EH!DE",      arquivo: "musicas/myheart.mp3",    duracao: "4:27" },
   { titulo: "On & On",        artista: "Cartoon, Jéja (feat. Daniel Levi)", arquivo: "musicas/onandon.mp3", duracao: "3:28" },
-  { titulo: "Sky High",       artista: "Elektronomia",                    arquivo: "musicas/skyhigh.mp3",    duracao: "3:58" }
+  { titulo: "Sky High",       artista: "Elektronomia",                    arquivo: "musicas/skyhigh.mp3",    duracao: "3:58" },
+  { titulo: "Mortals",        artista: "Warriyo (feat. Laura Brehm)",    arquivo: "musicas/mortals.mp3",    duracao: "3:50" },
+  { titulo: "can't help myself", artista: "TWISTED, hxrtly",             arquivo: "musicas/canthelpmyself.mp3", duracao: "2:03" },
+  { titulo: "FEEL THE RUSH",  artista: "tonytonychopper999",             arquivo: "musicas/feeltherush.mp3", duracao: "2:51" },
+  { titulo: "let it go",      artista: "SELECTA",                        arquivo: "musicas/letitgo.mp3",    duracao: "4:44" },
+  { titulo: "Make Me Move (Alximo Remix)", artista: "Culture Code, Karra", arquivo: "musicas/makememove-remix.mp3", duracao: "2:20" },
+  { titulo: "UNDERGROUND",    artista: "Julian",                         arquivo: "musicas/underground.mp3", duracao: "3:09" },
+  { titulo: "Heaven's Gate",  artista: "Whos Fault",                     arquivo: "musicas/heavensgate.mp3", duracao: "5:03" },
+  { titulo: "Firefly",        artista: "Jim Yosef",                      arquivo: "musicas/firefly.mp3",    duracao: "4:16" },
+  { titulo: "Let's Go!",      artista: "Lensko",                         arquivo: "musicas/letsgo.mp3",     duracao: "3:27" },
+  { titulo: "Blank",          artista: "Disfigure",                      arquivo: "musicas/blank.mp3",      duracao: "3:29" },
+  { titulo: "Limitless",      artista: "Elektronomia",                   arquivo: "musicas/limitless.mp3",  duracao: "4:04" },
+  { titulo: "Nekozilla",      artista: "Different Heaven",               arquivo: "musicas/nekozilla.mp3",  duracao: "2:46" }
 ];
 
 const audio = document.getElementById("audio");
